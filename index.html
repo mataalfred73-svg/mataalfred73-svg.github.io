@@ -79,10 +79,10 @@ document.body.appendChild(sb);
 const topWrap = document.getElementById('topAds');
 const botWrap = document.getElementById('botAds');
 const slots = [];
-for (let i = 0; i < 25; i++) {
+for (let i = 0; i < 6; i++) {
   const d = document.createElement('div');
   d.className = 'ad-box';
-  (i < 4 ? topWrap : botWrap).appendChild(d);
+  (i < 2 ? topWrap : botWrap).appendChild(d);
   slots.push(d);
 }
 
@@ -107,7 +107,7 @@ renderBatch();
 const timer = setInterval(() => {
   if (totalLoaded >= 10000) { clearInterval(timer); return; }
   renderBatch();
-}, 2500);
+}, 3000);
 </script>
 </body>
 </html>
