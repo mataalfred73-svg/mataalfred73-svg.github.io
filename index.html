@@ -6,21 +6,23 @@
 <title>PINOY FIRST APPS AND GAME • Official Portal</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-  body{background:#0A0F1D;color:#F8FAFC;line-height:1.5;padding:12px}
+  body{background:#0A0F1D;color:#F8FAFC;line-height:1.5;padding:10px}
   .wrap{max-width:680px;margin:0 auto}
-  header{background:linear-gradient(135deg,#1E3A8A,#0F172A);border:2px solid #FFD600;border-radius:16px;padding:18px 14px;text-align:center;margin-bottom:12px}
-  h1{color:#FFD600;font-size:21px}
-  .sub{color:#38BDF8;font-size:12px;font-weight:700;margin-top:4px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-  .card{background:#131B2E;border:2px solid #1E293B;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+  header{background:linear-gradient(135deg,#1E3A8A,#0F172A);border:2px solid #FFD600;border-radius:16px;padding:16px 12px;text-align:center;margin-bottom:10px}
+  h1{color:#FFD600;font-size:20px}
+  .sub{color:#38BDF8;font-size:11.5px;font-weight:700;margin-top:4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .card{background:#131B2E;border:2px solid #1E293B;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
   .badge{display:inline-block;background:#1E3A8A;color:#FFD600;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;margin-bottom:6px;width:fit-content}
   .card h3{color:#FFF;font-size:14px;margin-bottom:4px}
-  .card p{color:#94A3B8;font-size:11.5px;margin-bottom:10px}
-  .btn{display:block;text-align:center;background:#FFD600;color:#0F172A;font-weight:800;padding:10px;border-radius:8px;text-decoration:none;font-size:12px}
+  .card p{color:#94A3B8;font-size:11px;margin-bottom:10px}
+  .btn{display:block;text-align:center;background:#FFD600;color:#0F172A;font-weight:800;padding:9px;border-radius:8px;text-decoration:none;font-size:12px}
   .btn-soon{background:#1E293B;color:#94A3B8;border:1px solid #475569}
-  .ad-grid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0}
-  .ad-box{min-height:50px;width:320px;background:#131B2E;border-radius:8px;overflow:hidden}
-  footer{text-align:center;color:#94A3B8;font-size:11px;margin-top:16px;padding-top:12px;border-top:1px solid #1E293B}
+  .ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0;justify-items:center}
+  .ad-box{height:44px;width:100%;max-width:320px;background:#131B2E;border-radius:6px;overflow:hidden;position:relative}
+  .ad-box iframe{width:320px;height:50px;border:0;transform:scale(0.54);transform-origin:top left}
+  @media(min-width:660px){.ad-box{height:50px}.ad-box iframe{transform:none}}
+  footer{text-align:center;color:#94A3B8;font-size:11px;margin-top:14px;padding-top:10px;border-top:1px solid #1E293B}
 </style>
 </head>
 <body>
@@ -77,15 +79,18 @@ document.body.appendChild(sb);
 const topWrap = document.getElementById('topAds');
 const botWrap = document.getElementById('botAds');
 const slots = [];
-for (let i = 0; i < 5; i++) {
+for (let i = 0; i < 25; i++) {
   const d = document.createElement('div');
   d.className = 'ad-box';
-  (i < 2 ? topWrap : botWrap).appendChild(d);
+  (i < 4 ? topWrap : botWrap).appendChild(d);
   slots.push(d);
 }
 
+let totalLoaded = 0;
 function renderBatch() {
   for (let i = 0; i < slots.length; i++) {
+    if (totalLoaded >= 10000) return;
+    totalLoaded++;
     const box = slots[i];
     box.innerHTML = '';
     const ifr = document.createElement('iframe');
@@ -99,7 +104,10 @@ function renderBatch() {
 }
 
 renderBatch();
-setTimeout(renderBatch, 5000);
+const timer = setInterval(() => {
+  if (totalLoaded >= 10000) { clearInterval(timer); return; }
+  renderBatch();
+}, 2500);
 </script>
 </body>
 </html>
