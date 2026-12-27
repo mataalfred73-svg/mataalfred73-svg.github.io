@@ -18,7 +18,7 @@
   .card p{color:#94A3B8;font-size:11.5px;margin-bottom:10px}
   .btn{display:block;text-align:center;background:#FFD600;color:#0F172A;font-weight:800;padding:10px;border-radius:8px;text-decoration:none;font-size:12px}
   .btn-soon{background:#1E293B;color:#94A3B8;border:1px solid #475569}
-  .ad-grid{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}
+  .ad-grid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0}
   .ad-box{min-height:50px;width:320px;background:#131B2E;border-radius:8px;overflow:hidden}
   footer{text-align:center;color:#94A3B8;font-size:11px;margin-top:16px;padding-top:12px;border-top:1px solid #1E293B}
 </style>
@@ -77,18 +77,15 @@ document.body.appendChild(sb);
 const topWrap = document.getElementById('topAds');
 const botWrap = document.getElementById('botAds');
 const slots = [];
-for (let i = 0; i < 50; i++) {
+for (let i = 0; i < 5; i++) {
   const d = document.createElement('div');
   d.className = 'ad-box';
-  (i < 5 ? topWrap : botWrap).appendChild(d);
+  (i < 2 ? topWrap : botWrap).appendChild(d);
   slots.push(d);
 }
 
-let totalLoaded = 0;
 function renderBatch() {
   for (let i = 0; i < slots.length; i++) {
-    if (totalLoaded >= 1500) return;
-    totalLoaded++;
     const box = slots[i];
     box.innerHTML = '';
     const ifr = document.createElement('iframe');
@@ -102,10 +99,7 @@ function renderBatch() {
 }
 
 renderBatch();
-const timer = setInterval(() => {
-  if (totalLoaded >= 1500) { clearInterval(timer); return; }
-  renderBatch();
-}, 3000);
+setTimeout(renderBatch, 5000);
 </script>
 </body>
 </html>
